@@ -1,4 +1,4 @@
-# Final Year Project
+# Final Year Project: Football Analytics Platform
 
 This repository has been created to store your final year project.
 
