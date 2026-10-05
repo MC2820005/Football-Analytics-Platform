@@ -1,3 +1,6 @@
+# 05/10/2026
+Have completed the Abstract/Timeline/Risks section of the project plan, looking to complete the references section next to complete the project plan before submission.
+
 # 01/10/2026
 Setting up repository with required directories/files, looking to start working on the project plan soon.
 
