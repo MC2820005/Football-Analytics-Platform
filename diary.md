@@ -1,3 +1,6 @@
+# 06/10/2026
+Completed Project Plan document, Having 1st meeting with Supervisor today.
+
 # 05/10/2026
 Have completed the Abstract/Timeline/Risks section of the project plan, looking to complete the references section next to complete the project plan before submission.
 
