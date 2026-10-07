@@ -1,3 +1,6 @@
+# 07/10/2026
+Implemented Supervisor's feedback into to the project plan before final submission.
+
 # 06/10/2026
 Completed Project Plan document, Having 1st meeting with Supervisor today.
 
