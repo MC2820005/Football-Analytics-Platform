@@ -1,3 +1,7 @@
+# 10/10/2026
+Have created a UML sequence diagram which shows how the main components of the system (Frontend, Backend, Postgres DB, Python ML
+service) will interact with eachother.
+
 # 07/10/2026
 Implemented Supervisor's feedback into to the project plan before final submission.
 
