@@ -1,3 +1,7 @@
+# 13/10/2026
+Have created a planned document about all the tables to be stored in the database (Use case/Attributes). Looking to implement the
+first 6 core ones to begin with in Postgres before looking at the remaining tables to be implemented (9 left). 
+
 # 10/10/2026
 Have created a UML sequence diagram which shows how the main components of the system (Frontend, Backend, Postgres DB, Python ML
 service) will interact with eachother.
