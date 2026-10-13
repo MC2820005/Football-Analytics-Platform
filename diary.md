@@ -1,6 +1,9 @@
 # 13/10/2026
-Have created a planned document about all the tables to be stored in the database (Use case/Attributes). Looking to implement the
-first 6 core ones to begin with in Postgres before looking at the remaining tables to be implemented (9 left). 
+Have created a word document which has info about all the tables to be stored in the database (Why they needed?/Attributes). 
+6 Tables form the foundation of the Database, 5 are for saving data attributed to each career and 4 are for analytics/machine 
+learing purposes. 
+
+Have also created the initial Database Schema which is subject to change and have uploaded it to Gitlab.
 
 # 10/10/2026
 Have created a UML sequence diagram which shows how the main components of the system (Frontend, Backend, Postgres DB, Python ML
