@@ -2,6 +2,8 @@
 I have 2 maths tests in the coming week so will be unable to work on the project as much, if I get the time will try to continue
 working on the database implementation and importing the necassary startup data (player info/club info).
 
+Have just done the initial setup for the React Frontend.
+
 # 13/10/2026
 Have created a word document which has info about all the tables to be stored in the database (Why they needed?/Attributes). 
 6 Tables form the foundation of the Database, 5 are for saving data attributed to each career and 4 are for analytics/machine 
