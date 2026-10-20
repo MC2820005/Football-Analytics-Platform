@@ -1,3 +1,6 @@
+# 20/10/2026
+Have created the UI for the LoginPage.
+
 # 16/10/2026
 I have 2 maths tests in the coming week so will be unable to work on the project as much, if I get the time will try to continue
 working on the database implementation and importing the necassary startup data (player info/club info).
