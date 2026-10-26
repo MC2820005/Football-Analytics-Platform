@@ -6,6 +6,13 @@ function App() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
+  // these are for once you click on SignUp button (We store the user input)
+  const [showRegister, setShowRegister] = useState(false)
+
+  const [registerEmail, setRegisterEmail] = useState('')
+  const [registerPassword, setRegisterPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+
   return (
     <div className="login-page">
       <header className="page-header">
@@ -42,10 +49,88 @@ function App() {
           </form>
 
           <p className="signup-text">
-            Don't have an account? <a href="#">Sign up</a>
-          </p>
+          Don't have an account?{' '}
+          <a
+            href="#"
+            onClick={(e) => {
+              e.preventDefault()
+              setShowRegister(true)
+            }}
+          >
+            Sign up
+          </a>
+        </p>
         </section>
       </main>
+      {showRegister && (
+        <div className="register-overlay">
+          <section className="register-card">
+            <button
+              className="close-button"
+              type="button"
+              onClick={() => setShowRegister(false)}
+              aria-label="Close registration"
+            >
+              &times;
+            </button>
+
+            <h2>Register</h2>
+
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+
+                if (registerPassword !== confirmPassword) {
+                  alert('Passwords do not match!')
+                  return
+                }
+
+                alert('Registration form submitted! Backend connection comes next.')
+              }}
+            >
+              <label htmlFor="register-email">Email Address</label>
+              <input
+                type="email"
+                id="register-email"
+                placeholder="Enter your email"
+                value={registerEmail}
+                onChange={(e) => setRegisterEmail(e.target.value)}
+                required
+              />
+
+              <label htmlFor="register-password">Password</label>
+              <input
+                type="password"
+                id="register-password"
+                placeholder="Enter your password"
+                value={registerPassword}
+                onChange={(e) => setRegisterPassword(e.target.value)}
+                required
+              />
+
+              <label htmlFor="confirm-password">Confirm Password</label>
+              <input
+                type="password"
+                id="confirm-password"
+                placeholder="Re-enter your password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                required
+              />
+
+              <button type="submit">Create Account</button>
+            </form>
+
+            <button
+              className="cancel-button"
+              type="button"
+              onClick={() => setShowRegister(false)}
+            >
+              Cancel
+            </button>
+          </section>
+  </div>
+)}
     </div>
   )
 }
