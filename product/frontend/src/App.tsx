@@ -1,7 +1,11 @@
-
+import { useState } from 'react'
 import './App.css'
 
 function App() {
+  // the following 2 lines capture our user input
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+
   return (
     <div className="login-page">
       <header className="page-header">
@@ -19,16 +23,20 @@ function App() {
               type="email"
               id="email"
               placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
 
             <label htmlFor="password">Password</label>
             <input
-              type="password"
-              id="password"
-              placeholder="Enter your password"
-              required
-            />
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
 
             <button type="submit">Sign In</button>
           </form>
