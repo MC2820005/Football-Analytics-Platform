@@ -1,3 +1,9 @@
+# 26/10/2026
+Created UI for when the user clicks the SignUp button on the LoginPage (a popup is presented allowing you to enter username/password into the datafields).
+
+# 24/10/2026
+Completed the setup for the backend in Eclipse (Java).
+
 # 20/10/2026
 Have created the UI for the LoginPage.
 
