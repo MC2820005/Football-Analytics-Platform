@@ -2,6 +2,7 @@ package com.footballanalytics.backend.model;
 
 import java.time.LocalDateTime;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 
 @Entity
 @Table(name = "users")
@@ -10,8 +11,7 @@ public class User{
   @Id
   @Column(name = "user_id")
   private Integer userId;
-  @Column(name = "username")
-  private String userName;
+  @Email // checks whether the email has a valid email-like format
   @Column(name = "email")
   private String email;
   @Column(name = "password_hash")
@@ -21,6 +21,10 @@ public class User{
   
   public User() {
     
+  }
+
+  public String getEmail(){
+    return email;
   }
   
 
