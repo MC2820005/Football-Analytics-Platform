@@ -13,6 +13,60 @@ function App() {
   const [registerPassword, setRegisterPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
 
+  async function handleRegister(event: React.SyntheticEvent<HTMLFormElement>){
+    // Stop form from refreshing page
+    event.preventDefault()
+
+    if(registerPassword != confirmPassword){
+      alert('Passwords do not match!')
+      return
+    }
+
+    try{
+      // Send registration details to Backend
+      const response = await fetch(
+        'http://localhost:8080/api/auth/register',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            email: registerEmail,
+            password: registerPassword,
+          }),
+        }
+      )
+      
+      // Read response returned by backend
+      const data = await response.json().catch(() => ({}))
+
+      if(!response.ok){
+        throw new Error(data.message || 'Registration failed')
+      }
+
+      // Display success message
+      alert('Account created successfully!')
+
+      // Clear the registration input fields
+      setRegisterEmail('')
+      setRegisterPassword('')
+      setConfirmPassword('')
+
+      // Close the registration popup
+      setShowRegister(false)
+    } catch (error){
+      // Display error if something went wrong
+      if(error instanceof Error){
+        alert(error.message)
+      }
+      else{
+        alert('Something went wrong. Please try again.')
+      }
+    }
+  }
+
+
   return (
     <div className="login-page">
       <header className="page-header">
@@ -76,18 +130,7 @@ function App() {
 
             <h2>Register</h2>
 
-            <form
-              onSubmit={(e) => {
-                e.preventDefault()
-
-                if (registerPassword !== confirmPassword) {
-                  alert('Passwords do not match!')
-                  return
-                }
-
-                alert('Registration form submitted! Backend connection comes next.')
-              }}
-            >
+            <form onSubmit={handleRegister}>
               <label htmlFor="register-email">Email Address</label>
               <input
                 type="email"
