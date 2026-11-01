@@ -9,7 +9,7 @@ public class User{
   
   @Id
   @Column(name = "user_id")
-  private int userId;
+  private Integer userId;
   @Column(name = "username")
   private String userName;
   @Column(name = "email")
