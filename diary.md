@@ -1,3 +1,6 @@
+# 01/11/2026
+Now Frontend will send request to backend upon user clicking the Create Account button. Need to work on the backend part which is creating User class, Controller to handle HTTP request, UserRepository to interact with the database and handle logic for when I have the entered email and password. 
+
 # 26/10/2026
 Created UI for when the user clicks the SignUp button on the LoginPage (a popup is presented allowing you to enter username/password into the datafields).
 
