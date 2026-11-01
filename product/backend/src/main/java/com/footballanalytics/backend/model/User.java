@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Email;
 public class User{
   
   @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY) // as it is SERIAL datatype in postgresSQL
   @Column(name = "user_id")
   private Integer userId;
   @Email // checks whether the email has a valid email-like format
@@ -26,6 +27,17 @@ public class User{
   public String getEmail(){
     return email;
   }
-  
 
+  public void setPasswordHash(String hashedPassword){
+    this.passwordHash = hashedPassword;
+  }
+
+  public void setCreatedAt(LocalDateTime now){
+    this.createdAt = now;
+  }
+
+  public void setEmail(String email){
+    this.email = email;
+  }
+  
 }
