@@ -1,3 +1,6 @@
+# 02/11/2026
+Now user's are able to create an account and login to their account. 
+
 # 01/11/2026
 Now Frontend will send request to backend upon user clicking the Create Account button. Need to work on the backend part which is creating User class, Controller to handle HTTP request, UserRepository to interact with the database and handle logic for when I have the entered email and password. 
 
