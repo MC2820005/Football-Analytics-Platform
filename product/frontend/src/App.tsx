@@ -2,11 +2,11 @@ import { useState } from 'react'
 import './App.css'
 
 function App() {
-  // the following 2 lines capture our user input
+  // the following 2 lines capture our user input for logging in to their account
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
-  // these are for once you click on SignUp button (We store the user input)
+  // these are for once you click on SignUp button (To register) (We store the user input)
   const [showRegister, setShowRegister] = useState(false)
 
   const [registerEmail, setRegisterEmail] = useState('')
@@ -66,6 +66,47 @@ function App() {
     }
   }
 
+  async function handleLogin(event: React.SyntheticEvent<HTMLFormElement>) {
+    // Prevent the page from refreshing
+    event.preventDefault()
+
+    try {
+      // Send login details to the backend
+      const response = await fetch(
+        'http://localhost:8080/api/auth/login',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            email: email,
+            password: password,
+          }),
+        }
+      )
+
+      // Read the backend response
+      const data = await response.json().catch(() => ({}))
+
+      // Check if login was unsuccessful
+      if (!response.ok) {
+        throw new Error(data.message || 'Invalid email or password')
+      }
+
+      // Login successful
+      alert('Login successful!')
+      console.log(data)
+
+    } catch (error) {
+      // Display an error message
+      if (error instanceof Error) {
+        alert(error.message)
+      } else {
+        alert('Something went wrong. Please try again.')
+      }
+    }
+  }
 
   return (
     <div className="login-page">
@@ -78,7 +119,7 @@ function App() {
           <h2>Welcome Back</h2>
           <p>Sign in to continue to your football career.</p>
 
-          <form>
+          <form onSubmit={handleLogin}>
             <label htmlFor="email">Email Address</label>
             <input
               type="email"

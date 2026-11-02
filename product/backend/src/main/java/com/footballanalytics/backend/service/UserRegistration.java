@@ -4,6 +4,7 @@ import com.footballanalytics.backend.model.User;
 import com.footballanalytics.backend.repository.UserRepository;
 
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -37,6 +38,23 @@ public class UserRegistration{
     
     // new user is inserted into the database
     return userRepository.save(user); 
+  }
+  
+  public boolean loginUser(String email, String password) {
+    Optional<User> userOptional = userRepository.findByEmail(email);
+    
+    // user with that email doesn't exist in the database
+    if(userOptional.isEmpty()) {
+      return false;
+    }
+    
+    User user = userOptional.get();
+    // Compare the entered password with the stored BCrpyt hash
+    if(passwordEncoder.matches(password, user.getPasswordHash())) {
+      return true;
+    }
+    // As the passwords didn't match we must return false
+    return false;
   }
 
 }

@@ -21,7 +21,7 @@ public class AuthController{
     this.userRegistration = userRegistration;
   }
   
-  // frontend sends the user data here to process from SignUp
+  // frontend sends the user data here to process once SignUp button clicked
   @PostMapping("/register")
   public ResponseEntity<String> registerUser(@RequestBody Map<String, String> request){
     
@@ -33,4 +33,17 @@ public class AuthController{
     return ResponseEntity.ok("Registration successful");
   }
   
+  @PostMapping("/login")
+  public ResponseEntity<String> userLogIn(@RequestBody Map<String,String> request){
+    
+    String email = request.get("email");
+    String password = request.get("password");
+    
+    if(userRegistration.loginUser(email, password)) {
+      return ResponseEntity.ok("Login Successful");
+    }
+    
+    // login Failed
+    return ResponseEntity.status(401).body("Invalid Credentials");
+  }
 }

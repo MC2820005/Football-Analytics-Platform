@@ -27,6 +27,10 @@ public class User{
   public String getEmail(){
     return email;
   }
+  
+  public String getPasswordHash(){
+    return passwordHash;
+  }
 
   public void setPasswordHash(String hashedPassword){
     this.passwordHash = hashedPassword;
