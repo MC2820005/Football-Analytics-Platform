@@ -1,3 +1,6 @@
+# 03/11/2026
+Have just created the inital design for the Main Dashboard of the application using Figma and created the persona.
+
 # 02/11/2026
 Now user's are able to create an account and login to their account. 
 
