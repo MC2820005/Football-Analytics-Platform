@@ -229,3 +229,50 @@ The following code styles the popup for when the user clicks the SignUp button i
 .cancel-button:hover {
   color: white;
 }
+
+/* Career Selection Page */
+
+.career-selection-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.career-selection-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  text-align: center;
+  color: white;
+  box-sizing: border-box;
+}
+
+.career-selection-card h2 {
+  margin-bottom: 15px;
+  color: white;
+}
+
+.career-selection-card p {
+  margin-bottom: 30px;
+}
+
+.career-selection-card button {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 15px;
+  background: #15803d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.career-selection-card button:hover {
+  background: #166534;
+}

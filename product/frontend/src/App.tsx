@@ -13,6 +13,9 @@ function App() {
   const [registerPassword, setRegisterPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')
 
+  // tracking if user has logged in or not
+  const[isLoggedIn, setIsLoggedIn] = useState(false)
+
   async function handleRegister(event: React.SyntheticEvent<HTMLFormElement>){
     // Stop form from refreshing page
     event.preventDefault()
@@ -95,7 +98,7 @@ function App() {
       }
 
       // Login successful
-      alert('Login successful!')
+      setIsLoggedIn(true)
       console.log(data)
 
     } catch (error) {
@@ -109,113 +112,141 @@ function App() {
   }
 
   return (
-    <div className="login-page">
-      <header className="page-header">
-        <h1>Football Analytics Platform</h1>
-      </header>
+    <>
+      {isLoggedIn ? (
+        // Career Selection Page
+        <div className="login-page">
+          <header className="page-header">
+            <h1>Football Analytics Platform</h1>
+          </header>
 
-      <main className="login-container">
-        <section className="login-card">
-          <h2>Welcome Back</h2>
-          <p>Sign in to continue to your football career.</p>
+          <main className="career-selection-container">
+            <section className="career-selection-card">
+              <h2>Welcome to Your Football Career</h2>
+              <p>What would you like to do?</p>
 
-          <form onSubmit={handleLogin}>
-            <label htmlFor="email">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              placeholder="Enter your email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
+              <button type="button">
+                New Career
+              </button>
 
-            <label htmlFor="password">Password</label>
-            <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+              <button type="button">
+                Load Saved Career
+              </button>
+            </section>
+          </main>
+        </div>
+      ) : (
+        // Login Page
+        <div className="login-page">
+          <header className="page-header">
+            <h1>Football Analytics Platform</h1>
+          </header>
 
-            <button type="submit">Sign In</button>
-          </form>
+          <main className="login-container">
+            <section className="login-card">
+              <h2>Welcome Back</h2>
+              <p>Sign in to continue to your football career.</p>
 
-          <p className="signup-text">
-          Don't have an account?{' '}
-          <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault()
-              setShowRegister(true)
-            }}
-          >
-            Sign up
-          </a>
-        </p>
-        </section>
-      </main>
-      {showRegister && (
-        <div className="register-overlay">
-          <section className="register-card">
-            <button
-              className="close-button"
-              type="button"
-              onClick={() => setShowRegister(false)}
-              aria-label="Close registration"
-            >
-              &times;
-            </button>
+              <form onSubmit={handleLogin}>
+                <label htmlFor="email">Email Address</label>
+                <input
+                  type="email"
+                  id="email"
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
 
-            <h2>Register</h2>
+                <label htmlFor="password">Password</label>
+                <input
+                  type="password"
+                  id="password"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
 
-            <form onSubmit={handleRegister}>
-              <label htmlFor="register-email">Email Address</label>
-              <input
-                type="email"
-                id="register-email"
-                placeholder="Enter your email"
-                value={registerEmail}
-                onChange={(e) => setRegisterEmail(e.target.value)}
-                required
-              />
+                <button type="submit">Sign In</button>
+              </form>
 
-              <label htmlFor="register-password">Password</label>
-              <input
-                type="password"
-                id="register-password"
-                placeholder="Enter your password"
-                value={registerPassword}
-                onChange={(e) => setRegisterPassword(e.target.value)}
-                required
-              />
+              <p className="signup-text">
+                Don't have an account?{' '}
+                <a
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault()
+                    setShowRegister(true)
+                  }}
+                >
+                  Sign up
+                </a>
+              </p>
+            </section>
+          </main>
 
-              <label htmlFor="confirm-password">Confirm Password</label>
-              <input
-                type="password"
-                id="confirm-password"
-                placeholder="Re-enter your password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-              />
+          {showRegister && (
+            <div className="register-overlay">
+              <section className="register-card">
+                <button
+                  className="close-button"
+                  type="button"
+                  onClick={() => setShowRegister(false)}
+                  aria-label="Close registration"
+                >
+                  &times;
+                </button>
 
-              <button type="submit">Create Account</button>
-            </form>
+                <h2>Register</h2>
 
-            <button
-              className="cancel-button"
-              type="button"
-              onClick={() => setShowRegister(false)}
-            >
-              Cancel
-            </button>
-          </section>
-  </div>
-)}
-    </div>
+                <form onSubmit={handleRegister}>
+                  <label htmlFor="register-email">Email Address</label>
+                  <input
+                    type="email"
+                    id="register-email"
+                    placeholder="Enter your email"
+                    value={registerEmail}
+                    onChange={(e) => setRegisterEmail(e.target.value)}
+                    required
+                  />
+
+                  <label htmlFor="register-password">Password</label>
+                  <input
+                    type="password"
+                    id="register-password"
+                    placeholder="Enter your password"
+                    value={registerPassword}
+                    onChange={(e) => setRegisterPassword(e.target.value)}
+                    required
+                  />
+
+                  <label htmlFor="confirm-password">Confirm Password</label>
+                  <input
+                    type="password"
+                    id="confirm-password"
+                    placeholder="Re-enter your password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    required
+                  />
+
+                  <button type="submit">Create Account</button>
+                </form>
+
+                <button
+                  className="cancel-button"
+                  type="button"
+                  onClick={() => setShowRegister(false)}
+                >
+                  Cancel
+                </button>
+              </section>
+            </div>
+          )}
+        </div>
+      )}
+    </>
   )
 }
 
