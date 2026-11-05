@@ -1,3 +1,6 @@
+# 05/11/2026
+Have populated clubs table, populated players table except the market_value attribute using an API (583 players).
+
 # 03/11/2026
 Have just created the inital design for the Main Dashboard of the application using Figma and created the persona.
 
