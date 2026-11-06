@@ -1,3 +1,6 @@
+# 06/11/2026
+Now all entries in the player table have been filled using TransferMarket API to retrieve the required values.
+
 # 05/11/2026
 Have populated clubs table, populated players table except the market_value attribute using an API (583 players).
 
