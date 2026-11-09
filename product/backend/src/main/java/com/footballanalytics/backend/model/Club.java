@@ -19,6 +19,8 @@ public class Club{
   private String clubName;
   @Column(name = "stadium_name")
   private String stadiumName;
+  @Column(name = "starting_budget")
+  private double startingBudget;
   
   public Club() {
     
