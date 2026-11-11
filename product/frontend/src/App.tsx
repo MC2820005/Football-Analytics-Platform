@@ -20,6 +20,30 @@ function App() {
   const [showClubSelection, setShowClubSelection] = useState(false)
   const [selectedClub, setSelectedClub] = useState<string | null>(null)
 
+  // specified file paths to the club logos in order to display them
+  const clubs = [
+    { name: 'Arsenal', logo: '/club-logos/arsenal_logo.png' },
+    { name: 'Aston Villa', logo: '/club-logos/astonvilla_logo.png' },
+    { name: 'Bournemouth', logo: '/club-logos/bournemouth_logo.png' },
+    { name: 'Brentford', logo: '/club-logos/brentford_logo.png' },
+    { name: 'Brighton & Hove Albion', logo: '/club-logos/brighton_logo.png' },
+    { name: 'Chelsea', logo: '/club-logos/chelsea_logo.png' },
+    { name: 'Coventry City', logo: '/club-logos/coventry_logo.png' },
+    { name: 'Crystal Palace', logo: '/club-logos/crystalpalace_logo.png' },
+    { name: 'Everton', logo: '/club-logos/everton_logo.png' },
+    { name: 'Fulham', logo: '/club-logos/fulham_logo.png' },
+    { name: 'Hull City', logo: '/club-logos/hullcity_logo.png' },
+    { name: 'Ipswich Town', logo: '/club-logos/ipswich_logo.png' },
+    { name: 'Leeds United', logo: '/club-logos/leeds_logo.png' },
+    { name: 'Liverpool', logo: '/club-logos/liverpool_logo.png' },
+    { name: 'Manchester City', logo: '/club-logos/mancity_logo.png' },
+    { name: 'Manchester United', logo: '/club-logos/manutd_logo.png' },
+    { name: 'Newcastle United', logo: '/club-logos/newcastle_logo.png' },
+    { name: 'Nottingham Forest', logo: '/club-logos/nottinghamforest_logo.png' },
+    { name: 'Tottenham Hotspur', logo: '/club-logos/spurs_logo.png' },
+    { name: 'Sunderland', logo: '/club-logos/sunderland_logo.png' },
+  ]
+
   async function handleRegister(event: React.SyntheticEvent<HTMLFormElement>){
     // Stop form from refreshing page
     event.preventDefault()
@@ -129,7 +153,10 @@ function App() {
               <h2>Welcome to Your Football Career</h2>
               <p>What would you like to do?</p>
 
-              <button type="button">
+              <button
+                type="button"
+                onClick={() => setShowClubSelection(true)}
+              >
                 New Career
               </button>
 
@@ -138,6 +165,75 @@ function App() {
               </button>
             </section>
           </main>
+
+          {showClubSelection && (
+            <div className="club-popup-overlay">
+              <section className="club-popup">
+
+              {/* Button to close the popup */}
+
+                <button
+                  className="club-close-button"
+                  type="button"
+                  onClick={() => setShowClubSelection(false)}
+                  aria-label="Close club selection"
+                >
+                  &times;
+                </button>
+
+                {/* Popup heading and description */}
+
+                <h2>Choose Your Club</h2>
+                <p>Select a club to begin your career.</p>
+
+                {/* Grid displaying all available clubs */}
+
+                <div className="club-grid">
+                  {clubs.map((club) => (
+                    <button
+                      key={club.name}
+                      type="button"
+                      className={`club-option ${selectedClub === club.name ? 'selected' : ''}`}
+                      onClick={() => setSelectedClub(club.name)}
+                    >
+                      <img src={club.logo} alt={`${club.name} crest`} />
+                      <span>{club.name}</span>
+                    </button>
+                  ))}
+                </div>
+
+                {/* Displays the selected club and its starting budget */}
+
+                <div className="selected-club-info">
+                  {selectedClub ? (
+                    <>
+                      <h3>{selectedClub}</h3>
+                      <p>
+                        Starting Budget: <strong>To be loaded from database</strong>
+                      </p>
+                    </>
+                  ) : (
+                    <p>Select a club to see its information.</p>
+                  )}
+                </div>
+
+                {/* Button to confirm the selected club */}
+
+                <button
+                  className="confirm-club-button"
+                  type="button"
+                  disabled={!selectedClub}
+                  onClick={() => {
+                    alert(`${selectedClub} selected!`)
+                    setShowClubSelection(false)
+                  }}
+                >
+                  Confirm Club
+                </button>
+
+              </section>
+            </div>
+          )}
         </div>
       ) : (
         // Login Page
