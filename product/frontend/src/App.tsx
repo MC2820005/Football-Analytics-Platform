@@ -15,6 +15,10 @@ function App() {
 
   // tracking if user has logged in or not
   const[isLoggedIn, setIsLoggedIn] = useState(false)
+  
+  // For the club selection popup
+  const [showClubSelection, setShowClubSelection] = useState(false)
+  const [selectedClub, setSelectedClub] = useState<string | null>(null)
 
   async function handleRegister(event: React.SyntheticEvent<HTMLFormElement>){
     // Stop form from refreshing page
