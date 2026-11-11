@@ -1,3 +1,6 @@
+# 11/11/2026
+Have imported all the logos for the 20 teams and have them in the public folder within the frontend. Have created the club selection popup in the frontend displaying all the clubs and allowing the user to choose from them.
+
 # 06/11/2026
 Now all entries in the player table have been filled using TransferMarket API to retrieve the required values.
 
