@@ -335,3 +335,58 @@ Club Selection Popup that appears upon clicking New Career button.
   cursor: pointer;
   z-index: 1;
 }
+
+.club-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 5px;
+}
+
+/* styles each club in the 5 x 4 grid */
+.club-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 115px;
+  padding: 12px 5px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+/* changes the background of image when mouse hovers over the club */
+.club-option:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* gives the selected club a green border and background */
+.club-option.selected {
+  border-color: #15803d;
+  background: rgba(21, 128, 61, 0.2);
+}
+
+/* The following 2 blocks control the dimensions of the logos and size of club names */
+.club-option img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.club-option span {
+  font-size: 0.85rem;
+}
+
+.selected-club-info {
+  flex-shrink: 0;
+  margin-top: 15px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+}
