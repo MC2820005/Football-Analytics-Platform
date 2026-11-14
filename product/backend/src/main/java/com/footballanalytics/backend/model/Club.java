@@ -25,5 +25,23 @@ public class Club{
   public Club() {
     
   }
-
+  
+  // Getters
+  
+    public int getClubId() {
+      return clubId;
+  }
+  
+  public String getClubName() {
+      return clubName;
+  }
+  
+  public String getStadiumName() {
+      return stadiumName;
+  }
+  
+  public double getStartingBudget() {
+      return startingBudget;
+  }
+  
 }

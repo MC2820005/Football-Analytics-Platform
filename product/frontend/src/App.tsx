@@ -18,31 +18,42 @@ function App() {
   
   // For the club selection popup
   const [showClubSelection, setShowClubSelection] = useState(false)
-  const [selectedClub, setSelectedClub] = useState<string | null>(null)
+  const [selectedClub, setSelectedClub] = useState<number | null>(null)
 
   // specified file paths to the club logos in order to display them
+  // ids here match the ids assigned to the clubs in the database
   const clubs = [
-    { name: 'Arsenal', logo: '/club-logos/arsenal_logo.png' },
-    { name: 'Aston Villa', logo: '/club-logos/astonvilla_logo.png' },
-    { name: 'Bournemouth', logo: '/club-logos/bournemouth_logo.png' },
-    { name: 'Brentford', logo: '/club-logos/brentford_logo.png' },
-    { name: 'Brighton & Hove Albion', logo: '/club-logos/brighton_logo.png' },
-    { name: 'Chelsea', logo: '/club-logos/chelsea_logo.png' },
-    { name: 'Coventry City', logo: '/club-logos/coventry_logo.png' },
-    { name: 'Crystal Palace', logo: '/club-logos/crystalpalace_logo.png' },
-    { name: 'Everton', logo: '/club-logos/everton_logo.png' },
-    { name: 'Fulham', logo: '/club-logos/fulham_logo.png' },
-    { name: 'Hull City', logo: '/club-logos/hullcity_logo.png' },
-    { name: 'Ipswich Town', logo: '/club-logos/ipswich_logo.png' },
-    { name: 'Leeds United', logo: '/club-logos/leeds_logo.png' },
-    { name: 'Liverpool', logo: '/club-logos/liverpool_logo.png' },
-    { name: 'Manchester City', logo: '/club-logos/mancity_logo.png' },
-    { name: 'Manchester United', logo: '/club-logos/manutd_logo.png' },
-    { name: 'Newcastle United', logo: '/club-logos/newcastle_logo.png' },
-    { name: 'Nottingham Forest', logo: '/club-logos/nottinghamforest_logo.png' },
-    { name: 'Tottenham Hotspur', logo: '/club-logos/spurs_logo.png' },
-    { name: 'Sunderland', logo: '/club-logos/sunderland_logo.png' },
+    { id: 1, name: 'Arsenal', logo: '/club-logos/arsenal_logo.png' },
+    { id: 2, name: 'Aston Villa', logo: '/club-logos/astonvilla_logo.png' },
+    { id: 3, name: 'Bournemouth', logo: '/club-logos/bournemouth_logo.png' },
+    { id: 4, name: 'Brentford', logo: '/club-logos/brentford_logo.png' },
+    { id: 5, name: 'Brighton & Hove Albion', logo: '/club-logos/brighton_logo.png' },
+    { id: 6, name: 'Chelsea', logo: '/club-logos/chelsea_logo.png' },
+    { id: 7, name: 'Coventry City', logo: '/club-logos/coventry_logo.png' },
+    { id: 8, name: 'Crystal Palace', logo: '/club-logos/crystalpalace_logo.png' },
+    { id: 9, name: 'Everton', logo: '/club-logos/everton_logo.png' },
+    { id: 10, name: 'Fulham', logo: '/club-logos/fulham_logo.png' },
+    { id: 11, name: 'Hull City', logo: '/club-logos/hullcity_logo.png' },
+    { id: 12, name: 'Ipswich Town', logo: '/club-logos/ipswich_logo.png' },
+    { id: 13, name: 'Leeds United', logo: '/club-logos/leeds_logo.png' },
+    { id: 14, name: 'Liverpool', logo: '/club-logos/liverpool_logo.png' },
+    { id: 15, name: 'Manchester City', logo: '/club-logos/mancity_logo.png' },
+    { id: 16, name: 'Manchester United', logo: '/club-logos/manutd_logo.png' },
+    { id: 17, name: 'Newcastle United', logo: '/club-logos/newcastle_logo.png' },
+    { id: 18, name: 'Nottingham Forest', logo: '/club-logos/nottinghamforest_logo.png' },
+    { id: 19, name: 'Sunderland', logo: '/club-logos/sunderland_logo.png' },
+    { id: 20, name: 'Tottenham Hotspur', logo: '/club-logos/spurs_logo.png' },
   ]
+
+  // stores club info retrieved from the backend
+  const [databaseClubs, setDatabaseClubs] = useState<
+  {
+    clubId: number
+    clubName: string
+    stadiumName: string
+    startingBudget: number
+  }[]
+  >([])
 
   async function handleRegister(event: React.SyntheticEvent<HTMLFormElement>){
     // Stop form from refreshing page
@@ -139,6 +150,32 @@ function App() {
     }
   }
 
+  // Retrieve the club info from the database
+  async function handleOpenClubSelection() {
+    // Open the club selection popup
+    setShowClubSelection(true)
+
+    try {
+      // Request all clubs from the backend
+      const response = await fetch('http://localhost:8080/api/clubs')
+      if (!response.ok) {
+        throw new Error('Failed to retrieve clubs')
+      }
+      // Convert the response into JSON
+      const data = await response.json()
+      // Store the retrieved clubs
+      setDatabaseClubs(data)
+    } catch (error) {
+      alert('Unable to retrieve club information.')
+      console.error(error)
+    }
+  }
+
+  // returns matching club info from the database 
+  const selectedClubData = databaseClubs.find(
+    (club) => club.clubId === selectedClub
+  )
+
   return (
     <>
       {isLoggedIn ? (
@@ -155,7 +192,7 @@ function App() {
 
               <button
                 type="button"
-                onClick={() => setShowClubSelection(true)}
+                onClick={handleOpenClubSelection}
               >
                 New Career
               </button>
@@ -193,8 +230,8 @@ function App() {
                     <button
                       key={club.name}
                       type="button"
-                      className={`club-option ${selectedClub === club.name ? 'selected' : ''}`}
-                      onClick={() => setSelectedClub(club.name)}
+                      className={`club-option ${selectedClub === club.id ? 'selected' : ''}`}
+                      onClick={() => setSelectedClub(club.id)}
                     >
                       <img src={club.logo} alt={`${club.name} crest`} />
                       <span>{club.name}</span>
@@ -207,10 +244,16 @@ function App() {
                 <div className="selected-club-info">
                   {selectedClub ? (
                     <>
-                      <h3>{selectedClub}</h3>
-                      <p>
-                        Starting Budget: <strong>To be loaded from database</strong>
-                      </p>
+                      <h3>{selectedClubData?.clubName}</h3>
+                      <p>Stadium: {selectedClubData?.stadiumName}</p>
+                    <p>
+                      Starting Budget:{' '}
+                      <strong>
+                        {selectedClubData
+                          ? `£${selectedClubData.startingBudget.toLocaleString('en-GB')}`
+                          : 'Loading...'}
+                      </strong>
+                    </p>
                     </>
                   ) : (
                     <p>Select a club to see its information.</p>
