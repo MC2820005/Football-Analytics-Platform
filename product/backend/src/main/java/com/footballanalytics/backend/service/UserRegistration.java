@@ -40,21 +40,21 @@ public class UserRegistration{
     return userRepository.save(user); 
   }
   
-  public boolean loginUser(String email, String password) {
+  public User loginUser(String email, String password) {
     Optional<User> userOptional = userRepository.findByEmail(email);
     
     // user with that email doesn't exist in the database
     if(userOptional.isEmpty()) {
-      return false;
+      return null;
     }
     
     User user = userOptional.get();
     // Compare the entered password with the stored BCrpyt hash
     if(passwordEncoder.matches(password, user.getPasswordHash())) {
-      return true;
+      return user;
     }
     // As the passwords didn't match we must return false
-    return false;
+    return null;
   }
 
 }

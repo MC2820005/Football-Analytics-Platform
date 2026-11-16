@@ -3,6 +3,7 @@ package com.footballanalytics.backend.controller;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.footballanalytics.backend.service.UserRegistration;
+import com.footballanalytics.backend.model.User;
 
 import java.util.Map;
 
@@ -34,14 +35,20 @@ public class AuthController{
   }
   
   @PostMapping("/login")
-  public ResponseEntity<String> userLogIn(@RequestBody Map<String,String> request){
+  public ResponseEntity<Object> userLogIn(@RequestBody Map<String,String> request){
     
     String email = request.get("email");
     String password = request.get("password");
     
-    if(userRegistration.loginUser(email, password)) {
-      return ResponseEntity.ok("Login Successful");
-    }
+    User user = userRegistration.loginUser(email, password);
+    
+    // sending userId and email to frontend 
+    if (user != null) {
+      return ResponseEntity.ok(Map.of(
+          "userId", user.getUserId(),
+          "email", user.getEmail()
+      ));
+  }
     
     // login Failed
     return ResponseEntity.status(401).body("Invalid Credentials");
