@@ -1,3 +1,6 @@
+# 21/11/2026
+Have had 2 maths tests this week therefore have not been able to work on the project as much as intended. Currently, working on making the backend start a session once a user logs in to store their details and actions they complete while logged in (e.g. choosing club for their career, progress etc). Then will move on to working on the Main Dashboard of the application.
+
 # 11/11/2026
 Have imported all the logos for the 20 teams and have them in the public folder within the frontend. Have created the club selection popup in the frontend displaying all the clubs and allowing the user to choose from them.
 
