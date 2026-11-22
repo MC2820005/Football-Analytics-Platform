@@ -151,7 +151,7 @@ function App() {
     }
   }
 
-  // Retrieve the club info from the database
+  // Retrieve the club info from the database, called upon clicking NewCareer button
   async function handleOpenClubSelection() {
     // Open the club selection popup
     setShowClubSelection(true)
@@ -176,6 +176,45 @@ function App() {
   const selectedClubData = databaseClubs.find(
     (club) => club.clubId === selectedClub
   )
+  
+  // Creates a new Career for the user, called upon clicking the Confirm button upon selecting a club
+  async function handleConfirmClub() {
+    if (!selectedClub) {
+      alert('Please select a club.')
+      return
+    }
+
+    try {
+      const response = await fetch(
+        'http://localhost:8080/api/careers',
+        {
+          method: 'POST',
+          credentials: 'include',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            clubId: selectedClub,
+          }),
+        }
+      )
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Failed to create career')
+      }
+      alert(`Career created successfully! ${data.careerName}`)
+
+      // popup is closed
+      setShowClubSelection(false)
+    } catch (error) {
+      if (error instanceof Error) {
+        alert(error.message)
+      } else {
+        alert('Something went wrong. Please try again.')
+      }
+    }
+  }
 
   return (
     <>
@@ -267,10 +306,7 @@ function App() {
                   className="confirm-club-button"
                   type="button"
                   disabled={!selectedClub}
-                  onClick={() => {
-                    alert(`${selectedClub} selected!`)
-                    setShowClubSelection(false)
-                  }}
+                  onClick={handleConfirmClub}
                 >
                   Confirm Club
                 </button>
