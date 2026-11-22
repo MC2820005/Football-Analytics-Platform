@@ -3,7 +3,6 @@ package com.footballanalytics.backend.controller;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.footballanalytics.backend.service.UserRegistration;
-import com.footballanalytics.backend.model.User;
 
 import java.util.Map;
 
@@ -46,7 +45,7 @@ public class AuthController{
     return ResponseEntity.ok("Registration successful");
   }
   
-  // Creates a session upon successful login (so we know user details throughout the application)
+  // Creates a session upon successful login (so we know the user's details throughout the application)
   @PostMapping("/login")
   public ResponseEntity<Object> userLogIn(@RequestBody Map<String, String> request,
                                           HttpServletRequest httpRequest) {
