@@ -10,7 +10,6 @@ public class Season {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "season_id")
   private Integer seasonId;
-  
   @Column(name = "season_name")
   private String seasonName;
 
