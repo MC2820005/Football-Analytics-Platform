@@ -1,3 +1,8 @@
+# 22/11/2026
+Now session is created once user successfully logs in, so the backend keeps track of the user's details for the time that they are logged in. Also once the user clicks the Confirm button upon selecting their team, a New Career is created for that user (required data is inserted into the database).
+
+Next need to work on the UI for the Main Dashboard of the application.
+
 # 21/11/2026
 Have had 2 maths tests this week therefore have not been able to work on the project as much as intended. Currently, working on making the backend start a session once a user logs in to store their details and actions they complete while logged in (e.g. choosing club for their career, progress etc). Then will move on to working on the Main Dashboard of the application.
 
