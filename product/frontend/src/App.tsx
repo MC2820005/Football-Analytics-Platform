@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import './Dashboard.css'
 import Dashboard from './Dashboard'
 
 function App() {
