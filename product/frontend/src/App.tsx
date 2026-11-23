@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import './App.css'
+import Dashboard from './Dashboard'
 
 function App() {
   // the following 2 lines capture our user input for logging in to their account
