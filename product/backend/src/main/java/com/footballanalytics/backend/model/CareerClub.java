@@ -17,7 +17,7 @@ public class CareerClub {
   @Column(name = "club_id")
   private Integer clubId;
   @Column(name = "transfer_budget")
-  private BigDecimal transferBudget;
+  private double transferBudget;
   @Column(name = "formation")
   private String formation;
 
@@ -37,7 +37,7 @@ public class CareerClub {
       return clubId;
   }
 
-  public BigDecimal getTransferBudget() {
+  public double getTransferBudget() {
       return transferBudget;
   }
 
@@ -55,7 +55,7 @@ public class CareerClub {
       this.clubId = clubId;
   }
 
-  public void setTransferBudget(BigDecimal transferBudget) {
+  public void setTransferBudget(double transferBudget) {
       this.transferBudget = transferBudget;
   }
 
