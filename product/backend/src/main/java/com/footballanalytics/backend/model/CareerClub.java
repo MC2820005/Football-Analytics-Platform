@@ -1,7 +1,5 @@
 package com.footballanalytics.backend.model;
 
-import java.math.BigDecimal;
-
 import jakarta.persistence.*;
 
 @Entity

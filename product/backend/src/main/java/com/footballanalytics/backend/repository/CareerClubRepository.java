@@ -5,5 +5,5 @@ import com.footballanalytics.backend.model.CareerClub;
 
 // allows us to get the career's club and update its budget
 public interface CareerClubRepository extends JpaRepository<CareerClub, Integer> {
-    CareerClub findByCareer_CareerId(Integer careerId);
+    CareerClub findByCareerId(Integer careerId);
 }
