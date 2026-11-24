@@ -2,6 +2,14 @@
 .dashboard {
   min-height: 100vh;
   width: 100%;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.4)),
+    url('./assets/LogInPageBackground.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: white;
+  font-family: Arial, sans-serif;
 }
 
 .dashboard-header {
@@ -26,11 +34,29 @@
   object-fit: contain;
 }
 
+.club-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* Styles the heading (Career Dashboard) */
+.career-heading {
+  color: white;
+  font-size: 32px;
+  margin: 0;
+  font-weight: bold;
+}
+
 /* to display the club name */
 .club-info h2 {
   color: white;
   font-size: 20px;
 }
+
+
 
 .dashboard-nav {
   display: flex;
@@ -40,19 +66,30 @@
 
 /* styling the navigation buttons */
 .dashboard-nav button {
-  background: transparent;
-  border: none;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
   color: white;
-  padding: 10px 12px;
+  width: 145px;
+  height: 45px;
+  padding: 10px 16px;
   font-size: 15px;
   cursor: pointer;
-  opacity: 0.8;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
 }
 
-/* Change to styling when user is hovering over that button */
-.dashboard-nav button:hover,
+.dashboard-nav button:hover {
+   background: rgba(0, 0, 0, 0.8);
+}
+
+/* Change to background when user is hovering over that button */
 .dashboard-nav button.active-tab {
-  opacity: 1;
+  background: rgba(0, 0, 0, 0.85);
+  border-color: white;
 }
 
 .dashboard-controls {

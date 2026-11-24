@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './Dashboard.css'
 
 interface DashboardProps {
   clubName: string
