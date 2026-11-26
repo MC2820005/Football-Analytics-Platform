@@ -1,3 +1,6 @@
+# 26/11/2026
+Have implemented the top line of the Main Dashboard (this includes Navigation buttons, save button, club logo/name, personal profile). Now will work on Interim report, Retrospective report etc... , preparing for the Interim Submission.
+
 # 22/11/2026
 Now session is created once user successfully logs in, so the backend keeps track of the user's details for the time that they are logged in. Also once the user clicks the Confirm button upon selecting their team, a New Career is created for that user (required data is inserted into the database).
 
