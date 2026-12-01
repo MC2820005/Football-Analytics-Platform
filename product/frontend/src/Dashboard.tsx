@@ -78,6 +78,30 @@ function Dashboard({ clubName, clubLogo, userEmail }: DashboardProps) {
 
       {/* Main dashboard content */}
       <main className="dashboard-content">
+        {/* Dashboard summary boxes */}
+        <div className="dashboard-summary">
+
+          <div className="summary-box">
+            <h3>Transfer Budget</h3>
+            <p>£150M</p>
+          </div>
+
+          <div className="summary-box">
+            <h3>Current Season</h3>
+            <p>2026/27</p>
+          </div>
+
+          <div className="summary-box">
+            <h3>League Position</h3>
+            <p>1st</p>
+          </div>
+
+          <div className="summary-box">
+            <h3>League Points</h3>
+            <p>0</p>
+          </div>
+
+        </div>
         <h1>{activeTab}</h1>
 
         {activeTab === 'Dashboard' && (
