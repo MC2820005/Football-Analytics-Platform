@@ -1,13 +1,14 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './Dashboard.css'
 
 interface DashboardProps {
   clubName: string
   clubLogo: string
   userEmail: string
+  careerId: number
 }
 
-function Dashboard({ clubName, clubLogo, userEmail }: DashboardProps) {
+function Dashboard({ clubName, clubLogo, userEmail, careerId }: DashboardProps) {
 
   const [activeTab, setActiveTab] = useState('Dashboard')
   // to show users email when the hover/click on the my profile button
@@ -20,6 +21,44 @@ function Dashboard({ clubName, clubLogo, userEmail }: DashboardProps) {
     'Squad & Tactics',
     'Analytics'
   ]
+  // storing the transfer budget and current season
+  const [transferBudget, setTransferBudget] = useState<number | null>(null)
+  const [currentSeason, setCurrentSeason] = useState('')
+  
+  // we recall this function when careerId changes (for different careers)
+  useEffect(() => {
+
+  async function fetchDashboardData() {
+    try {
+      // we get the required data from the backend
+      const response = await fetch(
+        `http://localhost:8080/api/careers/${careerId}/dashboard`,
+        {
+          method: 'GET',
+          credentials: 'include'
+        }
+      )
+
+      if (!response.ok) {
+        throw new Error('Failed to retrieve dashboard data')
+      }
+
+      // assign the values retreived to our constants
+      const data = await response.json()
+      setTransferBudget(data.transferBudget)
+      setCurrentSeason(data.seasonName)
+
+    } catch (error) {
+      console.error(error)
+    }
+  }
+  
+  // only call method for valid careerId's
+  if (careerId !== 0) {
+    fetchDashboardData()
+  }
+
+  }, [careerId])
 
   return (
     <div className="dashboard">
@@ -83,12 +122,16 @@ function Dashboard({ clubName, clubLogo, userEmail }: DashboardProps) {
 
           <div className="summary-box">
             <h3>Transfer Budget:</h3>
-            <p>£150M</p>
+            <p>
+            {transferBudget !== null
+              ? `£${transferBudget.toLocaleString('en-GB')}`
+              : 'Loading...'}
+            </p>
           </div>
 
           <div className="summary-box">
             <h3>Current Season:</h3>
-            <p>2026/27</p>
+            <p>{currentSeason || 'Loading...'}</p>
           </div>
 
           <div className="summary-box">
