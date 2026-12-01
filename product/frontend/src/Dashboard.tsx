@@ -82,22 +82,22 @@ function Dashboard({ clubName, clubLogo, userEmail }: DashboardProps) {
         <div className="dashboard-summary">
 
           <div className="summary-box">
-            <h3>Transfer Budget</h3>
+            <h3>Transfer Budget:</h3>
             <p>£150M</p>
           </div>
 
           <div className="summary-box">
-            <h3>Current Season</h3>
+            <h3>Current Season:</h3>
             <p>2026/27</p>
           </div>
 
           <div className="summary-box">
-            <h3>League Position</h3>
+            <h3>League Position:</h3>
             <p>1st</p>
           </div>
 
           <div className="summary-box">
-            <h3>League Points</h3>
+            <h3>League Points:</h3>
             <p>0</p>
           </div>
 

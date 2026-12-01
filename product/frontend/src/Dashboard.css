@@ -131,3 +131,40 @@
 .dashboard-content {
   padding: 30px;
 }
+
+/* Dashboard summary boxes (transfer budget, current season, league position/points) */
+.dashboard-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  transform: translateY(-20px);
+  margin-top: 5px;
+}
+
+/* Individual summary boxes */
+.summary-box {
+  flex: 1;
+  min-width: 0;
+  height: 90px;
+  background-color: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.summary-box h3 {
+  font-size: 18px;
+  margin: 0 0 12px 0;
+}
+
+.summary-box p {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 0;
+}
