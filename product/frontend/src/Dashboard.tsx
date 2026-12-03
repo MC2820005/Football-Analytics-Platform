@@ -198,6 +198,45 @@ function Dashboard({ clubName, clubLogo, userEmail, careerId }: DashboardProps) 
           </div>
 
         </div>
+        {/* Premier League Table */}
+        <div className="league-table">
+
+          {/* League heading */}
+          <div className="league-table-header">
+            <h2>🏆 Premier League</h2>
+          </div>
+
+          {/* Table column headings */}
+          <div className="league-table-columns">
+            <span>Pos</span>
+            <span>Club</span>
+            <span>Pts</span>
+          </div>
+
+          {/* Five league teams to be Displayed */}
+          {displayedTeams.map(team => (
+            <div
+              key={team.id}
+              className={`league-table-row ${
+                team.name === clubName ? 'selected-club' : ''
+              }`}
+            >
+              <span className="league-position">
+                {team.position}
+              </span>
+
+              <div className="league-club">
+                <img src={team.logo} alt={team.name} />
+                <span>{team.name}</span>
+              </div>
+
+              <span className="league-points">
+                {team.points}
+              </span>
+
+            </div>
+          ))}
+        </div>
         <h1>{activeTab}</h1>
 
         {activeTab === 'Dashboard' && (

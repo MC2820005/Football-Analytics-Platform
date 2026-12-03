@@ -168,3 +168,87 @@
   font-weight: bold;
   margin: 0;
 }
+
+/* Following logic styles the League Table */
+
+.league-table {
+  width: 100%;
+  max-width: 750px;
+  margin-top: 25px;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: white;
+}
+
+/* League heading */
+.league-table-header {
+  margin-bottom: 15px;
+}
+
+.league-table-header h2 {
+  font-size: 22px;
+  margin: 0;
+}
+
+/* Column headings */
+.league-table-columns {
+  display: grid;
+  grid-template-columns: 50px 1fr 60px;
+  padding: 10px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 14px;
+  font-weight: bold;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Individual team rows */
+.league-table-row {
+  display: grid;
+  grid-template-columns: 50px 1fr 60px;
+  align-items: center;
+  padding: 10px;
+  min-height: 48px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Highlight the user's selected club */
+.league-table-row.selected-club {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-left: 3px solid white;
+  font-weight: bold;
+}
+
+/* Club logo and name */
+.league-club {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.league-club img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.league-club span {
+  font-size: 15px;
+}
+
+/* Position and points */
+.league-position,
+.league-points {
+  font-size: 15px;
+}
+
+.league-points {
+  text-align: right;
+  font-weight: bold;
+}
+
+/* Column heading alignment */
+.league-table-columns span:last-child {
+  text-align: right;
+}
