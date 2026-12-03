@@ -41,4 +41,15 @@ public class CareerController {
             "seasonId", career.getSeasonId()
     ));
   }
+  
+  @GetMapping("/{careerId}/dashboard")
+  public ResponseEntity<Map<String, Object>> getCareerDashboard(@PathVariable Integer careerId,
+          @AuthenticationPrincipal CustomUserDetails currentUser) {
+      // get ID of user loggedin
+      Integer userId = currentUser.getUserId();
+      // retrieve the required info (transferBudget, Current Season)
+      Map<String, Object> dashboardData =
+              careerService.getCareerDashboard(userId, careerId);
+      return ResponseEntity.ok(dashboardData);
+  }
 }

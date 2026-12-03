@@ -8,6 +8,12 @@ interface DashboardProps {
   careerId: number
 }
 
+interface Club {
+  id: number
+  name: string
+  logo: string
+}
+
 function Dashboard({ clubName, clubLogo, userEmail, careerId }: DashboardProps) {
 
   const [activeTab, setActiveTab] = useState('Dashboard')
@@ -21,6 +27,53 @@ function Dashboard({ clubName, clubLogo, userEmail, careerId }: DashboardProps) 
     'Squad & Tactics',
     'Analytics'
   ]
+  // need access to the clubs id, names and their logos
+  const clubs = [
+    { id: 1, name: 'Arsenal', logo: '/club-logos/arsenal_logo.png' },
+    { id: 2, name: 'Aston Villa', logo: '/club-logos/astonvilla_logo.png' },
+    { id: 3, name: 'Bournemouth', logo: '/club-logos/bournemouth_logo.png' },
+    { id: 4, name: 'Brentford', logo: '/club-logos/brentford_logo.png' },
+    { id: 5, name: 'Brighton & Hove Albion', logo: '/club-logos/brighton_logo.png' },
+    { id: 6, name: 'Chelsea', logo: '/club-logos/chelsea_logo.png' },
+    { id: 7, name: 'Coventry City', logo: '/club-logos/coventry_logo.png' },
+    { id: 8, name: 'Crystal Palace', logo: '/club-logos/crystalpalace_logo.png' },
+    { id: 9, name: 'Everton', logo: '/club-logos/everton_logo.png' },
+    { id: 10, name: 'Fulham', logo: '/club-logos/fulham_logo.png' },
+    { id: 11, name: 'Hull City', logo: '/club-logos/hullcity_logo.png' },
+    { id: 12, name: 'Ipswich Town', logo: '/club-logos/ipswich_logo.png' },
+    { id: 13, name: 'Leeds United', logo: '/club-logos/leeds_logo.png' },
+    { id: 14, name: 'Liverpool', logo: '/club-logos/liverpool_logo.png' },
+    { id: 15, name: 'Manchester City', logo: '/club-logos/mancity_logo.png' },
+    { id: 16, name: 'Manchester United', logo: '/club-logos/manutd_logo.png' },
+    { id: 17, name: 'Newcastle United', logo: '/club-logos/newcastle_logo.png' },
+    { id: 18, name: 'Nottingham Forest', logo: '/club-logos/nottinghamforest_logo.png' },
+    { id: 19, name: 'Sunderland', logo: '/club-logos/sunderland_logo.png' },
+    { id: 20, name: 'Tottenham Hotspur', logo: '/club-logos/spurs_logo.png' },
+  ]
+
+  // Temporary league standings using placeholder positions and points
+  const leagueStandings = clubs.map((club, index) => ({ // we map through all the clubs
+    id: club.id,
+    name: club.name,
+    logo: club.logo,
+    position: index + 1, // set initial league positions
+    points: 0 // all teams initial league points are set to 0
+  }))
+
+  // Find the user's clubs position in the league
+  const selectedClubPosition = leagueStandings.findIndex(
+    team => team.name === clubName
+  )
+
+  const startIndex = Math.max(
+    0, // ensure start index cannot be smaller than 0
+    Math.min(selectedClubPosition - 2, leagueStandings.length - 5)
+  ) // ensure that start index cannot be greater than 15 (as 20 teams in the league)
+  // we retrieve the 5 teams to be display (typically the 2 teams above us, 2 teams below us and our team)
+  const displayedTeams = leagueStandings.slice(startIndex, startIndex + 5)
+
+
+
   // storing the transfer budget and current season
   const [transferBudget, setTransferBudget] = useState<number | null>(null)
   const [currentSeason, setCurrentSeason] = useState('')
