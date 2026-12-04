@@ -56,8 +56,11 @@ function App() {
     startingBudget: number
   }[]
   >([])
+
   // controls what screen is displayed
   const [currentPage, setCurrentPage] = useState('career')
+  // storing the careerId
+  const [careerId, setCareerId] = useState<number>(0)
 
 
 
@@ -209,12 +212,14 @@ function App() {
       if (!response.ok) {
         throw new Error(data.message || 'Failed to create career')
       }
-      alert(`Career created successfully! ${data.careerName}`)
 
+      alert(`Career created successfully! ${data.careerName}`)
+      setCareerId(data.careerId) // we get our careerId
       // popup is closed
       setShowClubSelection(false)
       // now display the Main Dashboard
       setCurrentPage('dashboard')
+
     } catch (error) {
       if (error instanceof Error) {
         alert(error.message)
@@ -234,6 +239,7 @@ return (
           clubName={selectedClubData?.clubName ?? ''}
           clubLogo={clubs.find(club => club.id === selectedClub)?.logo ?? ''}
           userEmail={email}
+          careerId={careerId}
         />
       ) : (
         // Career Selection Page

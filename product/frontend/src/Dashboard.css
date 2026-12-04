@@ -131,3 +131,125 @@
 .dashboard-content {
   padding: 30px;
 }
+
+/* Dashboard summary boxes (transfer budget, current season, league position/points) */
+.dashboard-summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  transform: translateY(-20px);
+  margin-top: 5px;
+}
+
+/* Individual summary boxes */
+.summary-box {
+  flex: 1;
+  min-width: 0;
+  height: 90px;
+  background-color: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.summary-box h3 {
+  font-size: 18px;
+  margin: 0 0 12px 0;
+}
+
+.summary-box p {
+  font-size: 26px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* Following logic styles the League Table */
+
+.league-table {
+  width: 50%;
+  max-width: 375px;
+  margin-top: 25px;
+  margin-left: auto;
+  padding: 10px;
+  background-color: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: white;
+}
+
+/* League heading */
+.league-table-header {
+  margin-bottom: 15px;
+}
+
+.league-table-header h2 {
+  font-size: 22px;
+  margin: 0;
+  color: white;
+}
+
+/* Column headings */
+.league-table-columns {
+  display: grid;
+  grid-template-columns: 25px 1fr 35px;
+  padding: 5px 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+  font-weight: bold;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Individual team rows */
+.league-table-row {
+  display: grid;
+  grid-template-columns: 25px 1fr 35px;
+  align-items: center;
+  padding: 5px 0;
+  min-height: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Highlight the user's selected club */
+.league-table-row.selected-club {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-left: 3px solid white;
+  font-weight: bold;
+}
+
+/* Club logo and name */
+.league-club {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.league-club img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.league-club span {
+  font-size: 15px;
+}
+
+/* Column headings alignment */
+.league-table-columns span:last-child {
+  text-align: right;
+}
+
+.league-points {
+  text-align: right;
+  font-weight: bold;
+}
+
+/* Sorting positioning of Club (Column Heading) */
+.league-table-columns span:nth-child(2) {
+  margin-left: -220px;
+}
