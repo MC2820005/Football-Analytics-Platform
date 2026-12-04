@@ -2,6 +2,8 @@ package com.footballanalytics.backend.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.footballanalytics.backend.model.Career;
 import com.footballanalytics.backend.model.CareerClub;
@@ -11,6 +13,8 @@ import com.footballanalytics.backend.repository.CareerClubRepository;
 import com.footballanalytics.backend.repository.CareerRepository;
 import com.footballanalytics.backend.repository.ClubRepository;
 import com.footballanalytics.backend.repository.SeasonRepository;
+
+import java.util.Map;
 
 @Service
 public class CareerService {
@@ -65,5 +69,37 @@ public class CareerService {
   
       // Add the career to the Postgres Database
       return savedCareer;
+  }
+  
+  //Retrieves the information needed for the Main Dashboard
+  public Map<String, Object> getCareerDashboard(Integer userId, Integer careerId) {
+    
+     // Retrieve the career
+     Career career = careerRepository.findById(careerId)
+             .orElseThrow(() -> new ResponseStatusException(
+                     HttpStatus.NOT_FOUND, "Career not found"));
+     // Check that the career belongs to the user thats currently logged in
+     if (!career.getUserId().equals(userId)) {
+         throw new ResponseStatusException(
+                 HttpStatus.FORBIDDEN, "You do not have access to this career");
+     }
+     
+     // Retrieve the career's club and current transfer budget
+     CareerClub careerClub = careerClubRepository.findByCareerId(careerId);
+     if (careerClub == null) {
+         throw new ResponseStatusException(
+                 HttpStatus.NOT_FOUND, "Career club not found");
+     }
+  
+     // Retrieve the current season
+     Season season = seasonRepository.findById(career.getSeasonId())
+             .orElseThrow(() -> new ResponseStatusException(
+                     HttpStatus.NOT_FOUND, "Season not found"));
+  
+     // Return the dashboard information
+     return Map.of(
+             "transferBudget", careerClub.getTransferBudget(),
+             "seasonName", season.getSeasonName()
+     );
   }
 }
