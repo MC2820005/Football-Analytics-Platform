@@ -1,3 +1,9 @@
+# 08/12/2026
+Now I am continuing to prepare for my interim submission, with the required document's such as Interim report, Retrospective report etc...
+
+# 04/12/2026
+Implemented the intial League Table for the Main Dashboard, it displays 5 teams including the user's team currently.
+
 # 26/11/2026
 Have implemented the top line of the Main Dashboard (this includes Navigation buttons, save button, club logo/name, personal profile). Now will work on Interim report, Retrospective report etc... , preparing for the Interim Submission.
 
