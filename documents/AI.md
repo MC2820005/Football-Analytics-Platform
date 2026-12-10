@@ -12,19 +12,19 @@ ChatGPT was used during the development of the Football Analytics Platform to pr
 
 # 2. Areas Where AI Was Used
 
-Python Data Import Scripts (data-import folder)
+Python Data Import Scripts (data-import folder):
 
 ChatGPT was used to help create Python scripts to retrieve football data from external websites using API keys. This included assistance structuring requests to obtain the required data (players and clubs).
 
-React and TypeScript Frontend
+React and TypeScript Frontend:
 
 ChatGPT was used to help with React and TypeScript syntax, particularly JSX return statements and conditional rendering.
 
-Session-based authentication (Spring Security)
+Session-based authentication (Spring Security):
 
 ChatGPT was used to provide guidance on implementing session-based authentication using Spring Security, including how to configure sessions and manage authenticated users within the application.
 
-CSS Styling
+CSS Styling:
 
 ChatGPT was used to explain CSS properties such as display: flex, justify-content and align-items, helping me understand how to position and align elements within the frontend to get my desired user interface.
 
